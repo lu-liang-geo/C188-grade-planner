@@ -58,7 +58,6 @@
     <strong>Blanks:</strong> a blank <em>required</em> item contributes 0 to your current grade. Blank <em>optional</em> make-up labs do not lower your grade.
     &nbsp;|&nbsp; <strong>Labs 6 &amp; 7:</strong> one is required; if you submit both, the higher percentage counts as required and the lower as a make-up.
     &nbsp;|&nbsp; <strong>Lecture Quizzes:</strong> all three are graded; the one with the lowest percentage is automatically dropped, and the top two count toward your grade.
-    &nbsp;|&nbsp; <strong>Lab 8</strong> cannot be replaced by any make-up.
     &nbsp;|&nbsp; <strong>Attendance &amp; Mid-term</strong> — enter as a percentage (0–100).
   </div>
 
@@ -68,7 +67,7 @@
       <!-- LABS -->
       <div class="card">
         <h2>Labs <span class="wt">60% of course grade</span></h2>
-        <div class="small">Lab 8 is worth 10 pts and cannot be replaced by a make-up. Labs 1 and 11 are optional make-ups that can replace any single required lab (by percentage).</div>
+        <div class="small">Lab 8 is worth 10 pts. Labs 1 and 11 are optional make-ups that can replace any single required lab (by percentage).</div>
         <table>
           <thead><tr><th>Item</th><th>Status</th><th>Score</th><th>Max</th></tr></thead>
           <tbody>
@@ -79,7 +78,7 @@
             <tr><td class="name">Lab 5</td><td><span class="tag required">Required</span></td><td><input data-key="lab5" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
             <tr><td class="name">Lab 6</td><td><span class="tag choice">One of 6/7 required</span></td><td><input data-key="lab6" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
             <tr><td class="name">Lab 7</td><td><span class="tag choice">One of 6/7 required</span></td><td><input data-key="lab7" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
-            <tr><td class="name">Lab 8</td><td><span class="tag norep">Required · cannot replace</span></td><td><input data-key="lab8" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 8</td><td><span class="tag required">Required</span></td><td><input data-key="lab8" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
             <tr><td class="name">Lab 9</td><td><span class="tag required">Required</span></td><td><input data-key="lab9" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
             <tr><td class="name">Lab 10</td><td><span class="tag required">Required</span></td><td><input data-key="lab10" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
             <tr><td class="name">Lab 11</td><td><span class="tag optional">Optional make-up</span></td><td><input data-key="lab11" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
@@ -118,11 +117,11 @@
       <!-- PROJECT -->
       <div class="card">
         <h2>Final Applied Project <span class="wt">25% of course grade</span></h2>
-        <div class="small">Group ArcGIS Online Story Map project; graded out of 20 points.</div>
+        <div class="small">Group ArcGIS Online Story Map project; graded out of 25 points.</div>
         <table>
           <thead><tr><th>Item</th><th>Status</th><th>Score</th><th>Max</th></tr></thead>
           <tbody>
-            <tr><td class="name">Final Project</td><td><span class="tag required">Required</span></td><td><input data-key="project" type="number" min="0" max="20" step="0.01"></td><td>/ 20</td></tr>
+            <tr><td class="name">Final Project</td><td><span class="tag required">Required</span></td><td><input data-key="project" type="number" min="0" max="25" step="0.01"></td><td>/ 25</td></tr>
           </tbody>
         </table>
       </div>
@@ -165,7 +164,7 @@
       <!-- MAKE-UP -->
       <div class="card">
         <h2>Make-up replacements</h2>
-        <div class="small">Make-up labs replace a required lab only when they score <em>higher</em> (by percentage). Lab 8 is never replaced.</div>
+        <div class="small">Make-up labs replace a required lab only when they score <em>higher</em> (by percentage).</div>
         <div class="audit" id="audit">No make-up replacement applied.</div>
       </div>
 
@@ -176,7 +175,6 @@
           <strong>Lab 1</strong> and <strong>Lab 11</strong> are optional make-ups. Each can replace the single lowest-scoring required lab (by %) if the make-up percentage is higher.<br><br>
           <strong>Labs 6 &amp; 7</strong> — one is required, the other becomes an optional make-up. If you submit both, the higher percentage is used as the required lab automatically.<br><br>
           <strong>Required labs:</strong> 2, 3, 4, 5, one of 6/7, 8, 9, 10.<br><br>
-          <strong>Lab 8</strong> always counts in full and is never replaced by any make-up.<br><br>
           <strong>Lecture Quizzes:</strong> all three are graded; lowest percentage is dropped automatically.
         </div>
       </div>
@@ -199,7 +197,7 @@ const MAX = {
   lab5:10, lab6:10, lab7:10, lab8:10, lab9:10, lab10:10, lab11:10,
   q1:12, q2:16, q3:16,
   labAttend:100, lectAttend:100, midterm:100,
-  project:20
+  project:25
 };
 
 const inputs = [...document.querySelectorAll('input[data-key]')];
@@ -261,7 +259,7 @@ function calculate(useFP=false){
   else               {labs.push({name:'Lab 6/7',p:useFP?100:0,pts:10,rep:true});}
 
   labs.push(
-    {name:'Lab 8',  p:pct(s('lab8'),10),  pts:10, rep:false},
+    {name:'Lab 8',  p:pct(s('lab8'),10),  pts:10, rep:true},
     {name:'Lab 9',  p:pct(s('lab9'),10),  pts:10, rep:true},
     {name:'Lab 10', p:pct(s('lab10'),10), pts:10, rep:true},
   );
@@ -294,7 +292,7 @@ function calculate(useFP=false){
   const laAvg  =useFP?(val('labAttend')??100):(val('labAttend')??0);
   const leAvg  =useFP?(val('lectAttend')??100):(val('lectAttend')??0);
   const mtAvg  =useFP?(val('midterm')??100):(val('midterm')??0);
-  const projAvg=pct(s('project'),20);
+  const projAvg=pct(s('project'),25);
 
   const total=labAvg*0.60+quizAvg*0.05+laAvg*0.03+leAvg*0.02+mtAvg*0.05+projAvg*0.25;
   return{total,labAvg,quizAvg,laAvg,leAvg,mtAvg,projAvg,audit};
