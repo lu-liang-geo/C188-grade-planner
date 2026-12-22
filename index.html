@@ -103,11 +103,11 @@
       <!-- ATTENDANCE + MIDTERM -->
       <div class="card">
         <h2>Attendance &amp; Mid-term <span class="wt">10% of course grade</span></h2>
-        <div class="small">Enter each as a percentage (0–100). Attendance is recorded by your GSI; the mid-term is an online exam.</div>
+        <div class="small">Lab Attendance: enter raw score (0–10). Lecture Attendance and Mid-term: enter as a percentage (0–100).</div>
         <table>
-          <thead><tr><th>Item</th><th>Weight</th><th>Your %</th><th></th></tr></thead>
+          <thead><tr><th>Item</th><th>Weight</th><th>Score</th><th></th></tr></thead>
           <tbody>
-            <tr><td class="name">Lab Attendance</td><td>3%</td><td><input data-key="labAttend" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
+            <tr><td class="name">Lab Attendance</td><td>3%</td><td><input data-key="labAttend" type="number" min="0" max="10" step="0.1"></td><td>/ 10</td></tr>
             <tr><td class="name">Lecture Attendance</td><td>2%</td><td><input data-key="lectAttend" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
             <tr><td class="name">Mid-term</td><td>5%</td><td><input data-key="midterm" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
           </tbody>
@@ -196,7 +196,7 @@ const MAX = {
   lab1:10, lab2a:10, lab3:10, lab4a:10,
   lab5:10, lab6:10, lab7:10, lab8:10, lab9:10, lab10:10, lab11:10,
   q1:12, q2:16, q3:16,
-  labAttend:100, lectAttend:100, midterm:100,
+  labAttend:10, lectAttend:100, midterm:100,
   project:25
 };
 
@@ -289,7 +289,8 @@ function calculate(useFP=false){
   const labAvg=pct(labEarn,labPts);
 
   const quizAvg=quizAvgCalc(useFP);
-  const laAvg  =useFP?(val('labAttend')??100):(val('labAttend')??0);
+  const laRaw  =useFP?(val('labAttend')??MAX.labAttend):(val('labAttend')??0);
+  const laAvg  =pct(laRaw,MAX.labAttend);
   const leAvg  =useFP?(val('lectAttend')??100):(val('lectAttend')??0);
   const mtAvg  =useFP?(val('midterm')??100):(val('midterm')??0);
   const projAvg=pct(s('project'),25);
