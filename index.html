@@ -1,1 +1,366 @@
-PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+QzE4OCBHcmFkZSBQbGFubmVyPC90aXRsZT4KPHN0eWxlPgogIDpyb290ewogICAgLS1iZzojZjZmN2Y5Oy0tY2FyZDojZmZmOy0tdGV4dDojMTcyMDJhOy0tbXV0ZWQ6IzY4NzA3YTsKICAgIC0tbGluZTojZGZlM2U4Oy0tYWNjZW50OiMwYjU3ZDA7LS1zb2Z0OiNlZWY0ZmY7LS1nb29kOiMxZjdhNDU7CiAgICAtLXdhcm46IzhhNWEwMDstLWJhZDojYTYxYjFiOwogIH0KICAqe2JveC1zaXppbmc6Ym9yZGVyLWJveH0KICBib2R5e21hcmdpbjowO2JhY2tncm91bmQ6dmFyKC0tYmcpO2NvbG9yOnZhcigtLXRleHQpO2ZvbnQtZmFtaWx5Oi1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LCJTZWdvZSBVSSIsUm9ib3RvLEhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmfQogIC53cmFwe21heC13aWR0aDoxMTQwcHg7bWFyZ2luOjAgYXV0bztwYWRkaW5nOjMwcHggMThweCA2MHB4fQogIGgxe21hcmdpbjowIDAgOHB4O2ZvbnQtc2l6ZTozMHB4fQogIC5zdWJ0aXRsZXtjb2xvcjp2YXIoLS1tdXRlZCk7bWFyZ2luLWJvdHRvbToyMnB4O2xpbmUtaGVpZ2h0OjEuNDV9CiAgLm5vdGljZXtiYWNrZ3JvdW5kOnZhcigtLXNvZnQpO2JvcmRlcjoxcHggc29saWQgI2NiZGNmZjtwYWRkaW5nOjEzcHggMTVweDtib3JkZXItcmFkaXVzOjEwcHg7bWFyZ2luLWJvdHRvbToyMHB4O2xpbmUtaGVpZ2h0OjEuNTtmb250LXNpemU6MTRweH0KICAuZ3JpZHtkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjEuNTVmciAuODJmcjtnYXA6MjBweH0KICAuY2FyZHtiYWNrZ3JvdW5kOnZhcigtLWNhcmQpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czoxNHB4O3BhZGRpbmc6MThweDtib3gtc2hhZG93OjAgMXB4IDJweCByZ2JhKDAsMCwwLC4wMyk7bWFyZ2luLWJvdHRvbToxOHB4fQogIC5jYXJkIGgye2ZvbnQtc2l6ZToxOXB4O21hcmdpbjowIDAgNnB4fQogIC5zbWFsbHtmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS1tdXRlZCk7bGluZS1oZWlnaHQ6MS40fQogIHRhYmxle3dpZHRoOjEwMCU7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO21hcmdpbi10b3A6MTJweH0KICB0aCx0ZHtwYWRkaW5nOjlweCA4cHg7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSk7dGV4dC1hbGlnbjpsZWZ0O3ZlcnRpY2FsLWFsaWduOm1pZGRsZX0KICB0aHtmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC13ZWlnaHQ6NjUwO3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtsZXR0ZXItc3BhY2luZzouMDNlbX0KICB0ZC5uYW1le2ZvbnQtd2VpZ2h0OjU1MH0KICAudGFne2Rpc3BsYXk6aW5saW5lLWJsb2NrO2ZvbnQtc2l6ZToxMXB4O3BhZGRpbmc6M3B4IDdweDtib3JkZXItcmFkaXVzOjk5OXB4O21hcmdpbi1sZWZ0OjZweDtmb250LXdlaWdodDo2NTA7d2hpdGUtc3BhY2U6bm93cmFwfQogIC5yZXF1aXJlZHtiYWNrZ3JvdW5kOiNlZGY3ZjE7Y29sb3I6IzIzNjIzY30KICAub3B0aW9uYWx7YmFja2dyb3VuZDojZmZmNWRjO2NvbG9yOiM3YTUyMDB9CiAgLmNob2ljZXtiYWNrZ3JvdW5kOiNmMGVkZmY7Y29sb3I6IzU5NDBhOH0KICAubm9yZXB7YmFja2dyb3VuZDojZmRlOWU5O2NvbG9yOiM4YTFhMWF9CiAgaW5wdXRbdHlwZT1udW1iZXJde3dpZHRoOjg0cHg7cGFkZGluZzo3cHggOXB4O2JvcmRlcjoxcHggc29saWQgI2JmYzZjZjtib3JkZXItcmFkaXVzOjhweDtmb250LXNpemU6MTRweH0KICBpbnB1dC5pbnZhbGlke2JvcmRlci1jb2xvcjp2YXIoLS1iYWQpO2JhY2tncm91bmQ6I2ZmZjRmNH0KICAubWV0cmlje3BhZGRpbmc6OXB4IDA7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSl9CiAgLm1ldHJpYzpsYXN0LWNoaWxke2JvcmRlci1ib3R0b206MH0KICAubWV0cmljIC5sYWJlbHtmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1tdXRlZCl9CiAgLm1ldHJpYyAudmFsdWV7Zm9udC1zaXplOjIwcHg7Zm9udC13ZWlnaHQ6NzIwO21hcmdpbi10b3A6MnB4fQogIC5tZXRyaWMgLnZhbHVlLmJpZ3tmb250LXNpemU6MjZweH0KICAjbGV0dGVye2ZvbnQtc2l6ZTo0NHB4IWltcG9ydGFudH0KICBzZWxlY3R7d2lkdGg6MTAwJTtwYWRkaW5nOjEwcHg7Ym9yZGVyLXJhZGl1czo4cHg7Ym9yZGVyOjFweCBzb2xpZCAjYmZjNmNmO2JhY2tncm91bmQ6d2hpdGU7Zm9udC1zaXplOjE0cHh9CiAgLnByb2plY3Rpb257bWFyZ2luLXRvcDoxM3B4O3BhZGRpbmc6MTNweDtib3JkZXItcmFkaXVzOjEwcHg7YmFja2dyb3VuZDojZmFmYmZjO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7bGluZS1oZWlnaHQ6MS41O2ZvbnQtc2l6ZToxNHB4fQogIC5nb29ke2NvbG9yOnZhcigtLWdvb2QpfS53YXJue2NvbG9yOnZhcigtLXdhcm4pfS5iYWR7Y29sb3I6dmFyKC0tYmFkKX0KICAuYXVkaXR7Zm9udC1zaXplOjEzcHg7bGluZS1oZWlnaHQ6MS42O21hcmdpbi10b3A6OHB4fQogIGJ1dHRvbntib3JkZXI6MDtiYWNrZ3JvdW5kOnZhcigtLWFjY2VudCk7Y29sb3I6d2hpdGU7Ym9yZGVyLXJhZGl1czo5cHg7cGFkZGluZzoxMHB4IDE0cHg7Zm9udC13ZWlnaHQ6NjUwO2N1cnNvcjpwb2ludGVyO2ZvbnQtc2l6ZToxNHB4fQogIGJ1dHRvbi5zZWNvbmRhcnl7YmFja2dyb3VuZDojZTllZGYyO2NvbG9yOiMyNDMwM2N9CiAgLmJ1dHRvbnN7ZGlzcGxheTpmbGV4O2dhcDo4cHg7bWFyZ2luLXRvcDo0cHh9CiAgLmZvb3Rlcntmb250LXNpemU6MTJweDtjb2xvcjp2YXIoLS1tdXRlZCk7bWFyZ2luLXRvcDoyNHB4O2xpbmUtaGVpZ2h0OjEuNX0KICAud3R7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxM3B4fQogIEBtZWRpYShtYXgtd2lkdGg6ODIwcHgpey5ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9aW5wdXRbdHlwZT1udW1iZXJde3dpZHRoOjcycHh9dGgsdGR7cGFkZGluZzo4cHggNXB4fX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGRpdiBjbGFzcz0id3JhcCI+CiAgPGgxPkMxODggR3JhZGUgUGxhbm5lcjwvaDE+CiAgPGRpdiBjbGFzcz0ic3VidGl0bGUiPkVudGVyIHlvdXIgc2NvcmVzIHRvIHVuZGVyc3RhbmQgeW91ciBjdXJyZW50IGNvdXJzZSBzdGFuZGluZyBhbmQgZXhwbG9yZSB3aGF0IHlvdSBuZWVkIHRvIHJlYWNoIGEgdGFyZ2V0IGdyYWRlLjwvZGl2PgoKICA8ZGl2IGNsYXNzPSJub3RpY2UiPgogICAgPHN0cm9uZz5CbGFua3M6PC9zdHJvbmc+IGEgYmxhbmsgPGVtPnJlcXVpcmVkPC9lbT4gaXRlbSBjb250cmlidXRlcyAwIHRvIHlvdXIgY3VycmVudCBncmFkZS4gQmxhbmsgPGVtPm9wdGlvbmFsPC9lbT4gbWFrZS11cCBsYWJzIGRvIG5vdCBsb3dlciB5b3VyIGdyYWRlLgogICAgJm5ic3A7fCZuYnNwOyA8c3Ryb25nPkxhYnMgNiAmYW1wOyA3Ojwvc3Ryb25nPiBvbmUgaXMgcmVxdWlyZWQ7IGlmIHlvdSBzdWJtaXQgYm90aCwgdGhlIGhpZ2hlciBwZXJjZW50YWdlIGNvdW50cyBhcyByZXF1aXJlZCBhbmQgdGhlIGxvd2VyIGFzIGEgbWFrZS11cC4KICAgICZuYnNwO3wmbmJzcDsgPHN0cm9uZz5MZWN0dXJlIFF1aXp6ZXM6PC9zdHJvbmc+IGFsbCB0aHJlZSBhcmUgZ3JhZGVkOyB0aGUgb25lIHdpdGggdGhlIGxvd2VzdCBwZXJjZW50YWdlIGlzIGF1dG9tYXRpY2FsbHkgZHJvcHBlZCwgYW5kIHRoZSB0b3AgdHdvIGNvdW50IHRvd2FyZCB5b3VyIGdyYWRlLgogICAgJm5ic3A7fCZuYnNwOyA8c3Ryb25nPkxhYiA4PC9zdHJvbmc+IGNhbm5vdCBiZSByZXBsYWNlZCBieSBhbnkgbWFrZS11cC4KICAgICZuYnNwO3wmbmJzcDsgPHN0cm9uZz5BdHRlbmRhbmNlICZhbXA7IE1pZC10ZXJtPC9zdHJvbmc+IOKAlCBlbnRlciBhcyBhIHBlcmNlbnRhZ2UgKDDigJMxMDApLgogIDwvZGl2PgoKICA8ZGl2IGNsYXNzPSJncmlkIj4KICAgIDxkaXY+CgogICAgICA8IS0tIExBQlMgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICAgIDxoMj5MYWJzIDxzcGFuIGNsYXNzPSJ3dCI+NjAlIG9mIGNvdXJzZSBncmFkZTwvc3Bhbj48L2gyPgogICAgICAgIDxkaXYgY2xhc3M9InNtYWxsIj5MYWIgOCBpcyB3b3J0aCAxMCBwdHMgYW5kIGNhbm5vdCBiZSByZXBsYWNlZCBieSBhIG1ha2UtdXAuIExhYnMgMSBhbmQgMTEgYXJlIG9wdGlvbmFsIG1ha2UtdXBzIHRoYXQgY2FuIHJlcGxhY2UgYW55IHNpbmdsZSByZXF1aXJlZCBsYWIgKGJ5IHBlcmNlbnRhZ2UpLjwvZGl2PgogICAgICAgIDx0YWJsZT4KICAgICAgICAgIDx0aGVhZD48dHI+PHRoPkl0ZW08L3RoPjx0aD5TdGF0dXM8L3RoPjx0aD5TY29yZTwvdGg+PHRoPk1heDwvdGg+PC90cj48L3RoZWFkPgogICAgICAgICAgPHRib2R5PgogICAgICAgICAgICA8dHI+PHRkIGNsYXNzPSJuYW1lIj5MYWIgMTwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJ0YWcgb3B0aW9uYWwiPk9wdGlvbmFsIG1ha2UtdXA8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsYWIxIiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMCIgc3RlcD0iMC4wMSI+PC90ZD48dGQ+LyAxMDwvdGQ+PC90cj4KICAgICAgICAgICAgPHRyPjx0ZCBjbGFzcz0ibmFtZSI+TGFiIDI8L3RkPjx0ZD48c3BhbiBjbGFzcz0idGFnIHJlcXVpcmVkIj5SZXF1aXJlZDwvc3Bhbj48L3RkPjx0ZD48aW5wdXQgZGF0YS1rZXk9ImxhYjJhIiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMCIgc3RlcD0iMC4wMSI+PC90ZD48dGQ+LyAxMDwvdGQ+PC90cj4KICAgICAgICAgICAgPHRyPjx0ZCBjbGFzcz0ibmFtZSI+TGFiIDM8L3RkPjx0ZD48c3BhbiBjbGFzcz0idGFnIHJlcXVpcmVkIj5SZXF1aXJlZDwvc3Bhbj48L3RkPjx0ZD48aW5wdXQgZGF0YS1rZXk9ImxhYjMiIHR5cGU9Im51bWJlciIgbWluPSIwIiBtYXg9IjEwIiBzdGVwPSIwLjAxIj48L3RkPjx0ZD4vIDEwPC90ZD48L3RyPgogICAgICAgICAgICA8dHI+PHRkIGNsYXNzPSJuYW1lIj5MYWIgNDwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJ0YWcgcmVxdWlyZWQiPlJlcXVpcmVkPC9zcGFuPjwvdGQ+PHRkPjxpbnB1dCBkYXRhLWtleT0ibGFiNGEiIHR5cGU9Im51bWJlciIgbWluPSIwIiBtYXg9IjEwIiBzdGVwPSIwLjAxIj48L3RkPjx0ZD4vIDEwPC90ZD48L3RyPgogICAgICAgICAgICA8dHI+PHRkIGNsYXNzPSJuYW1lIj5MYWIgNTwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJ0YWcgcmVxdWlyZWQiPlJlcXVpcmVkPC9zcGFuPjwvdGQ+PHRkPjxpbnB1dCBkYXRhLWtleT0ibGFiNSIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTAiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTA8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxhYiA2PC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyBjaG9pY2UiPk9uZSBvZiA2LzcgcmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsYWI2IiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMCIgc3RlcD0iMC4wMSI+PC90ZD48dGQ+LyAxMDwvdGQ+PC90cj4KICAgICAgICAgICAgPHRyPjx0ZCBjbGFzcz0ibmFtZSI+TGFiIDc8L3RkPjx0ZD48c3BhbiBjbGFzcz0idGFnIGNob2ljZSI+T25lIG9mIDYvNyByZXF1aXJlZDwvc3Bhbj48L3RkPjx0ZD48aW5wdXQgZGF0YS1rZXk9ImxhYjciIHR5cGU9Im51bWJlciIgbWluPSIwIiBtYXg9IjEwIiBzdGVwPSIwLjAxIj48L3RkPjx0ZD4vIDEwPC90ZD48L3RyPgogICAgICAgICAgICA8dHI+PHRkIGNsYXNzPSJuYW1lIj5MYWIgODwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJ0YWcgbm9yZXAiPlJlcXVpcmVkIMK3IGNhbm5vdCByZXBsYWNlPC9zcGFuPjwvdGQ+PHRkPjxpbnB1dCBkYXRhLWtleT0ibGFiOCIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTAiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTA8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxhYiA5PC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsYWI5IiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMCIgc3RlcD0iMC4wMSI+PC90ZD48dGQ+LyAxMDwvdGQ+PC90cj4KICAgICAgICAgICAgPHRyPjx0ZCBjbGFzcz0ibmFtZSI+TGFiIDEwPC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsYWIxMCIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTAiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTA8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxhYiAxMTwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJ0YWcgb3B0aW9uYWwiPk9wdGlvbmFsIG1ha2UtdXA8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsYWIxMSIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTAiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTA8L3RkPjwvdHI+CiAgICAgICAgICA8L3Rib2R5PgogICAgICAgIDwvdGFibGU+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBRVUlaWkVTIC0tPgogICAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgICA8aDI+TGVjdHVyZSBRdWl6emVzIDxzcGFuIGNsYXNzPSJ3dCI+NSUgb2YgY291cnNlIGdyYWRlIMK3IGxvd2VzdCBkcm9wcGVkPC9zcGFuPjwvaDI+CiAgICAgICAgPGRpdiBjbGFzcz0ic21hbGwiPkFsbCB0aHJlZSBxdWl6emVzIGFyZSBncmFkZWQ7IHRoZSBvbmUgd2l0aCB0aGUgbG93ZXN0IHBlcmNlbnRhZ2Ugc2NvcmUgaXMgYXV0b21hdGljYWxseSBleGNsdWRlZCwgYW5kIHRoZSB0b3AgdHdvIGRldGVybWluZSB5b3VyIHF1aXogZ3JhZGUuPC9kaXY+CiAgICAgICAgPHRhYmxlPgogICAgICAgICAgPHRoZWFkPjx0cj48dGg+SXRlbTwvdGg+PHRoPlN0YXR1czwvdGg+PHRoPlNjb3JlPC90aD48dGg+TWF4PC90aD48L3RyPjwvdGhlYWQ+CiAgICAgICAgICA8dGJvZHk+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxlY3R1cmUgUXVpeiAxPC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJxMSIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTIiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTI8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxlY3R1cmUgUXVpeiAyPC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJxMiIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTYiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTY8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxlY3R1cmUgUXVpeiAzPC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJxMyIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIG1heD0iMTYiIHN0ZXA9IjAuMDEiPjwvdGQ+PHRkPi8gMTY8L3RkPjwvdHI+CiAgICAgICAgICA8L3Rib2R5PgogICAgICAgIDwvdGFibGU+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBBVFRFTkRBTkNFICsgTUlEVEVSTSAtLT4KICAgICAgPGRpdiBjbGFzcz0iY2FyZCI+CiAgICAgICAgPGgyPkF0dGVuZGFuY2UgJmFtcDsgTWlkLXRlcm0gPHNwYW4gY2xhc3M9Ind0Ij4xMCUgb2YgY291cnNlIGdyYWRlPC9zcGFuPjwvaDI+CiAgICAgICAgPGRpdiBjbGFzcz0ic21hbGwiPkVudGVyIGVhY2ggYXMgYSBwZXJjZW50YWdlICgw4oCTMTAwKS4gQXR0ZW5kYW5jZSBpcyByZWNvcmRlZCBieSB5b3VyIEdTSTsgdGhlIG1pZC10ZXJtIGlzIGFuIG9ubGluZSBleGFtLjwvZGl2PgogICAgICAgIDx0YWJsZT4KICAgICAgICAgIDx0aGVhZD48dHI+PHRoPkl0ZW08L3RoPjx0aD5XZWlnaHQ8L3RoPjx0aD5Zb3VyICU8L3RoPjx0aD48L3RoPjwvdHI+PC90aGVhZD4KICAgICAgICAgIDx0Ym9keT4KICAgICAgICAgICAgPHRyPjx0ZCBjbGFzcz0ibmFtZSI+TGFiIEF0dGVuZGFuY2U8L3RkPjx0ZD4zJTwvdGQ+PHRkPjxpbnB1dCBkYXRhLWtleT0ibGFiQXR0ZW5kIiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMDAiIHN0ZXA9IjAuMSI+PC90ZD48dGQ+LyAxMDA8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPkxlY3R1cmUgQXR0ZW5kYW5jZTwvdGQ+PHRkPjIlPC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJsZWN0QXR0ZW5kIiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIxMDAiIHN0ZXA9IjAuMSI+PC90ZD48dGQ+LyAxMDA8L3RkPjwvdHI+CiAgICAgICAgICAgIDx0cj48dGQgY2xhc3M9Im5hbWUiPk1pZC10ZXJtPC90ZD48dGQ+NSU8L3RkPjx0ZD48aW5wdXQgZGF0YS1rZXk9Im1pZHRlcm0iIHR5cGU9Im51bWJlciIgbWluPSIwIiBtYXg9IjEwMCIgc3RlcD0iMC4xIj48L3RkPjx0ZD4vIDEwMDwvdGQ+PC90cj4KICAgICAgICAgIDwvdGJvZHk+CiAgICAgICAgPC90YWJsZT4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIFBST0pFQ1QgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICAgIDxoMj5GaW5hbCBBcHBsaWVkIFByb2plY3QgPHNwYW4gY2xhc3M9Ind0Ij4yNSUgb2YgY291cnNlIGdyYWRlPC9zcGFuPjwvaDI+CiAgICAgICAgPGRpdiBjbGFzcz0ic21hbGwiPkdyb3VwIEFyY0dJUyBPbmxpbmUgU3RvcnkgTWFwIHByb2plY3Q7IGdyYWRlZCBvdXQgb2YgMjAgcG9pbnRzLjwvZGl2PgogICAgICAgIDx0YWJsZT4KICAgICAgICAgIDx0aGVhZD48dHI+PHRoPkl0ZW08L3RoPjx0aD5TdGF0dXM8L3RoPjx0aD5TY29yZTwvdGg+PHRoPk1heDwvdGg+PC90cj48L3RoZWFkPgogICAgICAgICAgPHRib2R5PgogICAgICAgICAgICA8dHI+PHRkIGNsYXNzPSJuYW1lIj5GaW5hbCBQcm9qZWN0PC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyByZXF1aXJlZCI+UmVxdWlyZWQ8L3NwYW4+PC90ZD48dGQ+PGlucHV0IGRhdGEta2V5PSJwcm9qZWN0IiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgbWF4PSIyMCIgc3RlcD0iMC4wMSI+PC90ZD48dGQ+LyAyMDwvdGQ+PC90cj4KICAgICAgICAgIDwvdGJvZHk+CiAgICAgICAgPC90YWJsZT4KICAgICAgPC9kaXY+CgogICAgPC9kaXY+PCEtLSBlbmQgbGVmdCBjb2wgLS0+CgogICAgPGRpdj4KCiAgICAgIDwhLS0gU1RBTkRJTkcgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICAgIDxoMj5Zb3VyIHN0YW5kaW5nPC9oMj4KICAgICAgICA8ZGl2IGNsYXNzPSJtZXRyaWMiPjxkaXYgY2xhc3M9ImxhYmVsIj5DdXJyZW50IENvdXJzZSBHcmFkZTwvZGl2PjxkaXYgY2xhc3M9InZhbHVlIGJpZyIgaWQ9ImdyYWRlIj4wLjAwJTwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Im1ldHJpYyI+PGRpdiBjbGFzcz0ibGFiZWwiPkxldHRlciBHcmFkZTwvZGl2PjxkaXYgY2xhc3M9InZhbHVlIiBpZD0ibGV0dGVyIj5GPC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJsYWJlbCI+TGFicyAob2YgNjApPC9kaXY+PGRpdiBjbGFzcz0idmFsdWUiIGlkPSJsYWJDb250cmliIj4wLjAwPC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJsYWJlbCI+UXVpenplcyDigJQgdG9wIDIgKG9mIDUpPC9kaXY+PGRpdiBjbGFzcz0idmFsdWUiIGlkPSJxdWl6Q29udHJpYiI+MC4wMDwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Im1ldHJpYyI+PGRpdiBjbGFzcz0ibGFiZWwiPkxhYiBBdHRlbmRhbmNlIChvZiAzKTwvZGl2PjxkaXYgY2xhc3M9InZhbHVlIiBpZD0ibGFDb250cmliIj4wLjAwPC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJsYWJlbCI+TGVjdHVyZSBBdHRlbmRhbmNlIChvZiAyKTwvZGl2PjxkaXYgY2xhc3M9InZhbHVlIiBpZD0ibGVDb250cmliIj4wLjAwPC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJsYWJlbCI+TWlkLXRlcm0gKG9mIDUpPC9kaXY+PGRpdiBjbGFzcz0idmFsdWUiIGlkPSJtdENvbnRyaWIiPjAuMDA8L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJtZXRyaWMiPjxkaXYgY2xhc3M9ImxhYmVsIj5GaW5hbCBQcm9qZWN0IChvZiAyNSk8L2Rpdj48ZGl2IGNsYXNzPSJ2YWx1ZSIgaWQ9InByb2pDb250cmliIj4wLjAwPC9kaXY+PC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBUQVJHRVQgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICAgIDxoMj5UYXJnZXQgbGV0dGVyIGdyYWRlPC9oMj4KICAgICAgICA8ZGl2IGNsYXNzPSJzbWFsbCI+Q2hvb3NlIGEgdGFyZ2V0LiBUaGUgcGxhbm5lciBlc3RpbWF0ZXMgdGhlIGF2ZXJhZ2UgcGVyY2VudGFnZSB5b3UgbmVlZCBhY3Jvc3MgYWxsIHJlbWFpbmluZyBibGFuayByZXF1aXJlZCB3b3JrLjwvZGl2PgogICAgICAgIDxkaXYgc3R5bGU9Im1hcmdpbi10b3A6MTBweCI+PHNlbGVjdCBpZD0idGFyZ2V0Ij4KICAgICAgICAgIDxvcHRpb24gdmFsdWU9IjkzIj5BICAoOTMlKTwvb3B0aW9uPgogICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iOTAiPkEtICg5MCUpPC9vcHRpb24+CiAgICAgICAgICA8b3B0aW9uIHZhbHVlPSI4NyI+QisgKDg3JSk8L29wdGlvbj4KICAgICAgICAgIDxvcHRpb24gdmFsdWU9IjgzIj5CICAoODMlKTwvb3B0aW9uPgogICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iODAiPkItICg4MCUpPC9vcHRpb24+CiAgICAgICAgICA8b3B0aW9uIHZhbHVlPSI3NyI+QysgKDc3JSk8L29wdGlvbj4KICAgICAgICAgIDxvcHRpb24gdmFsdWU9IjczIj5DICAoNzMlKTwvb3B0aW9uPgogICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iNzAiPkMtICg3MCUpPC9vcHRpb24+CiAgICAgICAgICA8b3B0aW9uIHZhbHVlPSI2MCI+RCAgKDYwJSk8L29wdGlvbj4KICAgICAgICA8L3NlbGVjdD48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJwcm9qZWN0aW9uIiBpZD0icHJvamVjdGlvbiI+PC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBNQUtFLVVQIC0tPgogICAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgICA8aDI+TWFrZS11cCByZXBsYWNlbWVudHM8L2gyPgogICAgICAgIDxkaXYgY2xhc3M9InNtYWxsIj5NYWtlLXVwIGxhYnMgcmVwbGFjZSBhIHJlcXVpcmVkIGxhYiBvbmx5IHdoZW4gdGhleSBzY29yZSA8ZW0+aGlnaGVyPC9lbT4gKGJ5IHBlcmNlbnRhZ2UpLiBMYWIgOCBpcyBuZXZlciByZXBsYWNlZC48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJhdWRpdCIgaWQ9ImF1ZGl0Ij5ObyBtYWtlLXVwIHJlcGxhY2VtZW50IGFwcGxpZWQuPC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBMRUdFTkQgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICAgIDxoMj5XaGF0IGNvdW50cyBhcyBvcHRpb25hbD88L2gyPgogICAgICAgIDxkaXYgY2xhc3M9InNtYWxsIj4KICAgICAgICAgIDxzdHJvbmc+TGFiIDE8L3N0cm9uZz4gYW5kIDxzdHJvbmc+TGFiIDExPC9zdHJvbmc+IGFyZSBvcHRpb25hbCBtYWtlLXVwcy4gRWFjaCBjYW4gcmVwbGFjZSB0aGUgc2luZ2xlIGxvd2VzdC1zY29yaW5nIHJlcXVpcmVkIGxhYiAoYnkgJSkgaWYgdGhlIG1ha2UtdXAgcGVyY2VudGFnZSBpcyBoaWdoZXIuPGJyPjxicj4KICAgICAgICAgIDxzdHJvbmc+TGFicyA2ICZhbXA7IDc8L3N0cm9uZz4g4oCUIG9uZSBpcyByZXF1aXJlZCwgdGhlIG90aGVyIGJlY29tZXMgYW4gb3B0aW9uYWwgbWFrZS11cC4gSWYgeW91IHN1Ym1pdCBib3RoLCB0aGUgaGlnaGVyIHBlcmNlbnRhZ2UgaXMgdXNlZCBhcyB0aGUgcmVxdWlyZWQgbGFiIGF1dG9tYXRpY2FsbHkuPGJyPjxicj4KICAgICAgICAgIDxzdHJvbmc+UmVxdWlyZWQgbGFiczo8L3N0cm9uZz4gMiwgMywgNCwgNSwgb25lIG9mIDYvNywgOCwgOSwgMTAuPGJyPjxicj4KICAgICAgICAgIDxzdHJvbmc+TGFiIDg8L3N0cm9uZz4gYWx3YXlzIGNvdW50cyBpbiBmdWxsIGFuZCBpcyBuZXZlciByZXBsYWNlZCBieSBhbnkgbWFrZS11cC48YnI+PGJyPgogICAgICAgICAgPHN0cm9uZz5MZWN0dXJlIFF1aXp6ZXM6PC9zdHJvbmc+IGFsbCB0aHJlZSBhcmUgZ3JhZGVkOyBsb3dlc3QgcGVyY2VudGFnZSBpcyBkcm9wcGVkIGF1dG9tYXRpY2FsbHkuCiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgPGRpdiBjbGFzcz0iYnV0dG9ucyI+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0ic2Vjb25kYXJ5IiBpZD0icmVzZXQiPkNsZWFyIGFsbDwvYnV0dG9uPgogICAgICA8L2Rpdj4KCiAgICA8L2Rpdj48IS0tIGVuZCByaWdodCBjb2wgLS0+CiAgPC9kaXY+CgogIDxkaXYgY2xhc3M9ImZvb3RlciI+CiAgICBUaGlzIHBsYW5uZXIgaXMgZm9yIGVzdGltYXRpb24gb25seSBhbmQgZG9lcyBub3QgcmVwbGFjZSB5b3VyIG9mZmljaWFsIGdyYWRlYm9vay4gQWxsIGNhbGN1bGF0aW9ucyBoYXBwZW4gaW4geW91ciBicm93c2VyIOKAlCBub3RoaW5nIGlzIHNlbnQgYW55d2hlcmUuCiAgPC9kaXY+CjwvZGl2PgoKPHNjcmlwdD4KY29uc3QgTUFYID0gewogIGxhYjE6MTAsIGxhYjJhOjEwLCBsYWIzOjEwLCBsYWI0YToxMCwKICBsYWI1OjEwLCBsYWI2OjEwLCBsYWI3OjEwLCBsYWI4OjEwLCBsYWI5OjEwLCBsYWIxMDoxMCwgbGFiMTE6MTAsCiAgcTE6MTIsIHEyOjE2LCBxMzoxNiwKICBsYWJBdHRlbmQ6MTAwLCBsZWN0QXR0ZW5kOjEwMCwgbWlkdGVybToxMDAsCiAgcHJvamVjdDoyMAp9OwoKY29uc3QgaW5wdXRzID0gWy4uLmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2lucHV0W2RhdGEta2V5XScpXTsKCmZ1bmN0aW9uIHZhbChrKXsKICBjb25zdCBlbD1kb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBpbnB1dFtkYXRhLWtleT0iJHtrfSJdYCk7CiAgaWYoIWVsfHxlbC52YWx1ZT09PScnKXJldHVybiBudWxsOwogIGNvbnN0IG49TnVtYmVyKGVsLnZhbHVlKTsKICByZXR1cm4gaXNGaW5pdGUobik/bjpudWxsOwp9CmZ1bmN0aW9uIHBjdChzY29yZSxtYXgpe3JldHVybiBtYXg+MD9zY29yZS9tYXgqMTAwOjA7fQpmdW5jdGlvbiBsZXR0ZXIoZyl7CiAgaWYoZz49OTMpcmV0dXJuJ0EnO2lmKGc+PTkwKXJldHVybidBLSc7aWYoZz49ODcpcmV0dXJuJ0IrJzsKICBpZihnPj04MylyZXR1cm4nQic7aWYoZz49ODApcmV0dXJuJ0ItJztpZihnPj03NylyZXR1cm4nQysnOwogIGlmKGc+PTczKXJldHVybidDJztpZihnPj03MClyZXR1cm4nQy0nO2lmKGc+PTYwKXJldHVybidEJztyZXR1cm4nRic7Cn0KCmZ1bmN0aW9uIHZhbGlkYXRlKCl7CiAgaW5wdXRzLmZvckVhY2goZWw9PnsKICAgIGNvbnN0IGs9ZWwuZGF0YXNldC5rZXksbj1lbC52YWx1ZT09PScnP251bGw6TnVtYmVyKGVsLnZhbHVlKTsKICAgIGVsLmNsYXNzTGlzdC50b2dnbGUoJ2ludmFsaWQnLG4hPT1udWxsJiYobjwwfHxuPk1BWFtrXSkpOwogIH0pOwp9CgovLyBRdWl6OiBkcm9wIGxvd2VzdCBwZXJjZW50YWdlLCByZXR1cm4gYXZnIG9mIHRvcCAyCmZ1bmN0aW9uIHF1aXpBdmdDYWxjKHVzZUZQKXsKICBjb25zdCBkZWZzPVt7azoncTEnLG1heDoxMn0se2s6J3EyJyxtYXg6MTZ9LHtrOidxMycsbWF4OjE2fV07CiAgY29uc3QgZGF0YT1kZWZzLm1hcChxPT57CiAgICBjb25zdCB2PXZhbChxLmspOwogICAgY29uc3Qgc2M9dj09PW51bGw/KHVzZUZQP3EubWF4OjApOnY7CiAgICByZXR1cm57bWF4OnEubWF4LHNjLHA6c2MvcS5tYXh9OwogIH0pOwogIGRhdGEuc29ydCgoYSxiKT0+YS5wLWIucCk7Ly8gYXNjZW5kaW5nOyBmaXJzdCA9IGxvd2VzdAogIGNvbnN0IHRvcDI9ZGF0YS5zbGljZSgxKTsKICBjb25zdCBlYXJuPXRvcDIucmVkdWNlKChzLHEpPT5zK3Euc2MsMCk7CiAgY29uc3QgbXg9dG9wMi5yZWR1Y2UoKHMscSk9PnMrcS5tYXgsMCk7CiAgcmV0dXJuIG14PjA/ZWFybi9teCoxMDA6MDsKfQoKZnVuY3Rpb24gY2FsY3VsYXRlKHVzZUZQPWZhbHNlKXsKICBjb25zdCBzPWs9Pntjb25zdCB4PXZhbChrKTtyZXR1cm4geD09PW51bGw/KHVzZUZQP01BWFtrXTowKTp4O307CgogIC8vIEJ1aWxkIHJlcXVpcmVkIGxhYiBsaXN0CiAgbGV0IGxhYnM9WwogICAge25hbWU6J0xhYiAyJywgcDpwY3QocygnbGFiMmEnKSwxMCksIHB0czoxMCwgcmVwOnRydWV9LAogICAge25hbWU6J0xhYiAzJywgcDpwY3QocygnbGFiMycpLDEwKSwgcHRzOjEwLCByZXA6dHJ1ZX0sCiAgICB7bmFtZTonTGFiIDQnLCBwOnBjdChzKCdsYWI0YScpLDEwKSwgcHRzOjEwLCByZXA6dHJ1ZX0sCiAgICB7bmFtZTonTGFiIDUnLCAgICAgIHA6cGN0KHMoJ2xhYjUnKSwxMCksICAgICAgICAgICAgICBwdHM6MTAsIHJlcDp0cnVlfSwKICBdOwoKICBjb25zdCBsNj12YWwoJ2xhYjYnKSwgbDc9dmFsKCdsYWI3Jyk7CiAgbGV0IGV4dHJhPW51bGw7CiAgaWYobDYhPT1udWxsJiZsNyE9PW51bGwpewogICAgY29uc3QgcDY9cGN0KGw2LDEwKSxwNz1wY3QobDcsMTApOwogICAgaWYocDY+PXA3KXtsYWJzLnB1c2goe25hbWU6J0xhYiA2JyxwOnA2LHB0czoxMCxyZXA6dHJ1ZX0pO2V4dHJhPXtuYW1lOidMYWIgNyAoZXh0cmEpJyxwOnA3fTt9CiAgICBlbHNlICAgICAgIHtsYWJzLnB1c2goe25hbWU6J0xhYiA3JyxwOnA3LHB0czoxMCxyZXA6dHJ1ZX0pO2V4dHJhPXtuYW1lOidMYWIgNiAoZXh0cmEpJyxwOnA2fTt9CiAgfWVsc2UgaWYobDYhPT1udWxsKXtsYWJzLnB1c2goe25hbWU6J0xhYiA2JyxwOnBjdChsNiwxMCkscHRzOjEwLHJlcDp0cnVlfSk7fQogIGVsc2UgaWYobDchPT1udWxsKSB7bGFicy5wdXNoKHtuYW1lOidMYWIgNycscDpwY3QobDcsMTApLHB0czoxMCxyZXA6dHJ1ZX0pO30KICBlbHNlICAgICAgICAgICAgICAge2xhYnMucHVzaCh7bmFtZTonTGFiIDYvNycscDp1c2VGUD8xMDA6MCxwdHM6MTAscmVwOnRydWV9KTt9CgogIGxhYnMucHVzaCgKICAgIHtuYW1lOidMYWIgOCcsICBwOnBjdChzKCdsYWI4JyksMTApLCAgcHRzOjEwLCByZXA6ZmFsc2V9LAogICAge25hbWU6J0xhYiA5JywgIHA6cGN0KHMoJ2xhYjknKSwxMCksICBwdHM6MTAsIHJlcDp0cnVlfSwKICAgIHtuYW1lOidMYWIgMTAnLCBwOnBjdChzKCdsYWIxMCcpLDEwKSwgcHRzOjEwLCByZXA6dHJ1ZX0sCiAgKTsKCiAgLy8gQ29sbGVjdCBtYWtlLXVwcwogIGxldCBtYWtldXBzPVtdOwogIGlmKHZhbCgnbGFiMScpIT09bnVsbCkgbWFrZXVwcy5wdXNoKHtuYW1lOidMYWIgMScscDpwY3QodmFsKCdsYWIxJyksMTApfSk7CiAgaWYodmFsKCdsYWIxMScpIT09bnVsbCltYWtldXBzLnB1c2goe25hbWU6J0xhYiAxMScscDpwY3QodmFsKCdsYWIxMScpLDEwKX0pOwogIGlmKGV4dHJhKW1ha2V1cHMucHVzaChleHRyYSk7CiAgbWFrZXVwcy5zb3J0KChhLGIpPT5iLnAtYS5wKTsvLyBiZXN0IG1ha2UtdXAgZmlyc3QKCiAgbGV0IGF1ZGl0PVtdOwogIGZvcihjb25zdCBtIG9mIG1ha2V1cHMpewogICAgY29uc3QgY2FuZGlkYXRlcz1sYWJzCiAgICAgIC5tYXAoKHgsaSk9Pih7eCxpfSkpCiAgICAgIC5maWx0ZXIobz0+by54LnJlcCYmbS5wPm8ueC5wKQogICAgICAuc29ydCgoYSxiKT0+YS54LnAtYi54LnApOwogICAgaWYoY2FuZGlkYXRlcy5sZW5ndGgpewogICAgICBjb25zdCBjPWNhbmRpZGF0ZXNbMF07CiAgICAgIGF1ZGl0LnB1c2goYCR7bS5uYW1lfSAoJHttLnAudG9GaXhlZCgxKX0lKSByZXBsYWNlcyAke2MueC5uYW1lfSAoJHtjLngucC50b0ZpeGVkKDEpfSUpYCk7CiAgICAgIGxhYnNbYy5pXT17Li4ubGFic1tjLmldLHA6bS5wfTsKICAgIH0KICB9CgogIGNvbnN0IGxhYlB0cz1sYWJzLnJlZHVjZSgoYSx4KT0+YSt4LnB0cywwKTsKICBjb25zdCBsYWJFYXJuPWxhYnMucmVkdWNlKChhLHgpPT5hK3gucC8xMDAqeC5wdHMsMCk7CiAgY29uc3QgbGFiQXZnPXBjdChsYWJFYXJuLGxhYlB0cyk7CgogIGNvbnN0IHF1aXpBdmc9cXVpekF2Z0NhbGModXNlRlApOwogIGNvbnN0IGxhQXZnICA9dXNlRlA/KHZhbCgnbGFiQXR0ZW5kJyk/PzEwMCk6KHZhbCgnbGFiQXR0ZW5kJyk/PzApOwogIGNvbnN0IGxlQXZnICA9dXNlRlA/KHZhbCgnbGVjdEF0dGVuZCcpPz8xMDApOih2YWwoJ2xlY3RBdHRlbmQnKT8/MCk7CiAgY29uc3QgbXRBdmcgID11c2VGUD8odmFsKCdtaWR0ZXJtJyk/PzEwMCk6KHZhbCgnbWlkdGVybScpPz8wKTsKICBjb25zdCBwcm9qQXZnPXBjdChzKCdwcm9qZWN0JyksMjApOwoKICBjb25zdCB0b3RhbD1sYWJBdmcqMC42MCtxdWl6QXZnKjAuMDUrbGFBdmcqMC4wMytsZUF2ZyowLjAyK210QXZnKjAuMDUrcHJvakF2ZyowLjI1OwogIHJldHVybnt0b3RhbCxsYWJBdmcscXVpekF2ZyxsYUF2ZyxsZUF2ZyxtdEF2Zyxwcm9qQXZnLGF1ZGl0fTsKfQoKLy8gUHJvamVjdGlvbjogc2V0IGFsbCBibGFua3MgdG8gcGVyY2VudCwgcmVjYWxjLCByZXN0b3JlCmZ1bmN0aW9uIHByb2pBdFBjdChwY3RWYWwpewogIGNvbnN0IHNhdmVkPXt9O2lucHV0cy5mb3JFYWNoKGVsPT5zYXZlZFtlbC5kYXRhc2V0LmtleV09ZWwudmFsdWUpOwogIGNvbnN0IHNldEJsYW5rPShrLG1heCk9PnsKICAgIGNvbnN0IGVsPWRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYGlucHV0W2RhdGEta2V5PSIke2t9Il1gKTsKICAgIGlmKGVsJiZlbC52YWx1ZT09PScnKWVsLnZhbHVlPShtYXgqcGN0VmFsLzEwMCkudG9GaXhlZCg2KTsKICB9OwogIFsnbGFiMmEnLCdsYWIzJywnbGFiNGEnLCdsYWI1JywnbGFiOCcsJ2xhYjknLCdsYWIxMCddLmZvckVhY2goaz0+c2V0QmxhbmsoayxNQVhba10pKTsKICBpZih2YWwoJ2xhYjYnKT09PW51bGwmJnZhbCgnbGFiNycpPT09bnVsbClzZXRCbGFuaygnbGFiNicsMTApOwogIFsncTEnLCdxMicsJ3EzJywnbGFiQXR0ZW5kJywnbGVjdEF0dGVuZCcsJ21pZHRlcm0nLCdwcm9qZWN0J10uZm9yRWFjaChrPT5zZXRCbGFuayhrLE1BWFtrXSkpOwogIGNvbnN0IHI9Y2FsY3VsYXRlKGZhbHNlKS50b3RhbDsKICBpbnB1dHMuZm9yRWFjaChlbD0+ZWwudmFsdWU9c2F2ZWRbZWwuZGF0YXNldC5rZXldKTsKICByZXR1cm4gcjsKfQoKZnVuY3Rpb24gaGFzQmxhbmtSZXF1aXJlZCgpewogIGNvbnN0IHJlcUtleXM9WydsYWIyYScsJ2xhYjMnLCdsYWI0YScsJ2xhYjUnLCdsYWI4JywnbGFiOScsJ2xhYjEwJywncTEnLCdxMicsJ3EzJywnbGFiQXR0ZW5kJywnbGVjdEF0dGVuZCcsJ21pZHRlcm0nLCdwcm9qZWN0J107CiAgaWYocmVxS2V5cy5zb21lKGs9PnZhbChrKT09PW51bGwpKXJldHVybiB0cnVlOwogIGlmKHZhbCgnbGFiNicpPT09bnVsbCYmdmFsKCdsYWI3Jyk9PT1udWxsKXJldHVybiB0cnVlOwogIHJldHVybiBmYWxzZTsKfQoKZnVuY3Rpb24gdXBkYXRlUHJvamVjdGlvbihjdXJyZW50KXsKICBjb25zdCB0YXJnZXQ9TnVtYmVyKGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0YXJnZXQnKS52YWx1ZSk7CiAgY29uc3QgYm94PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcm9qZWN0aW9uJyk7CiAgaWYoY3VycmVudD49dGFyZ2V0KXsKICAgIGJveC5pbm5lckhUTUw9YDxzcGFuIGNsYXNzPSJnb29kIj48c3Ryb25nPllvdSBhcmUgYXQgb3IgYWJvdmUgdGhpcyB0YXJnZXQuPC9zdHJvbmc+PC9zcGFuPiBDdXJyZW50IGdyYWRlOiAke2N1cnJlbnQudG9GaXhlZCgyKX0lLmA7cmV0dXJuOwogIH0KICBpZighaGFzQmxhbmtSZXF1aXJlZCgpKXsKICAgIGJveC5pbm5lckhUTUw9YDxzcGFuIGNsYXNzPSJiYWQiPjxzdHJvbmc+Tm8gcmVxdWlyZWQgaXRlbXMgYXJlIGJsYW5rLjwvc3Ryb25nPjwvc3Bhbj4gV2l0aCB0aGVzZSBzY29yZXMsIHRoZSB0YXJnZXQgb2YgJHt0YXJnZXR9JSBpcyBub3QgcmVhY2hhYmxlLmA7cmV0dXJuOwogIH0KICBjb25zdCBtYXhQb3NzaWJsZT1wcm9qQXRQY3QoMTAwKTsKICBpZihtYXhQb3NzaWJsZSsxZS05PHRhcmdldCl7CiAgICBib3guaW5uZXJIVE1MPGA8c3BhbiBjbGFzcz0iYmFkIj48c3Ryb25nPk5vdCBtYXRoZW1hdGljYWxseSByZWFjaGFibGUuPC9zdHJvbmc+PC9zcGFuPiBFdmVuIHdpdGggMTAwJSBvbiBhbGwgcmVtYWluaW5nIHJlcXVpcmVkIHdvcmssIHRoZSBtYXhpbXVtIHdvdWxkIGJlICR7bWF4UG9zc2libGUudG9GaXhlZCgyKX0lLmA7cmV0dXJuOwogIH0KICBsZXQgbG89MCxoaT0xMDA7CiAgZm9yKGxldCBpPTA7aTw1MjtpKyspe2NvbnN0IG1pZD0obG8raGkpLzI7cHJvakF0UGN0KG1pZCk+PXRhcmdldD9oaT1taWQ6bG89bWlkO30KICBib3guaW5uZXJIVE1MPWBUbyByZWFjaCA8c3Ryb25nPiR7dGFyZ2V0fSU8L3N0cm9uZz4sIHlvdSBuZWVkIGFwcHJveGltYXRlbHkgYSA8c3Ryb25nPiR7aGkudG9GaXhlZCgxKX0lPC9zdHJvbmc+IGF2ZXJhZ2UgYWNyb3NzIGFsbCByZW1haW5pbmcgcmVxdWlyZWQgaXRlbXMuPGJyPjxzcGFuIGNsYXNzPSJzbWFsbCIgc3R5bGU9Im1hcmdpbi10b3A6NHB4O2Rpc3BsYXk6YmxvY2siPkFzc3VtZXMgdGhlIHNhbWUgcGVyY2VudGFnZSBvbiBlYWNoIGJsYW5rIGl0ZW0uIE1ha2UtdXAgbGFicyBtYXkgaW1wcm92ZSB0aGUgcmVzdWx0Ljwvc3Bhbj5gOwp9CgpmdW5jdGlvbiB1cGRhdGUoKXsKICB2YWxpZGF0ZSgpOwogIGNvbnN0IHI9Y2FsY3VsYXRlKGZhbHNlKTsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZ3JhZGUnKS50ZXh0Q29udGVudD1yLnRvdGFsLnRvRml4ZWQoMikrJyUnOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdsZXR0ZXInKS50ZXh0Q29udGVudD1sZXR0ZXIoci50b3RhbCk7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xhYkNvbnRyaWInKS50ZXh0Q29udGVudD0oci5sYWJBdmcqMC42MCkudG9GaXhlZCgyKTsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncXVpekNvbnRyaWInKS50ZXh0Q29udGVudD0oci5xdWl6QXZnKjAuMDUpLnRvRml4ZWQoMik7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xhQ29udHJpYicpLnRleHRDb250ZW50PShyLmxhQXZnKjAuMDMpLnRvRml4ZWQoMik7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xlQ29udHJpYicpLnRleHRDb250ZW50PShyLmxlQXZnKjAuMDIpLnRvRml4ZWQoMik7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ210Q29udHJpYicpLnRleHRDb250ZW50PShyLm10QXZnKjAuMDUpLnRvRml4ZWQoMik7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Byb2pDb250cmliJykudGV4dENvbnRlbnQ9KHIucHJvakF2ZyowLjI1KS50b0ZpeGVkKDIpOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhdWRpdCcpLmlubmVySFRNTD1yLmF1ZGl0Lmxlbmd0aAogICAgP3IuYXVkaXQubWFwKHg9PicmYnVsbDsgJyt4KS5qb2luKCc8YnI+JykKICAgIDonTm8gbWFrZS11cCByZXBsYWNlbWVudCBhcHBsaWVkLic7CiAgdXBkYXRlUHJvamVjdGlvbihyLnRvdGFsKTsKfQoKaW5wdXRzLmZvckVhY2goZWw9PmVsLmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0Jyx1cGRhdGUpKTsKZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3RhcmdldCcpLmFkZEV2ZW50TGlzdGVuZXIoJ2NoYW5nZScsdXBkYXRlKTsKZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jlc2V0JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT57aW5wdXRzLmZvckVhY2goeD0+eC52YWx1ZT0nJyk7dXBkYXRlKCk7fSk7CnVwZGF0ZSgpOwo8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+Cg==
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C188 Grade Planner</title>
+<style>
+  :root{
+    --bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#68707a;
+    --line:#dfe3e8;--accent:#0b57d0;--soft:#eef4ff;--good:#1f7a45;
+    --warn:#8a5a00;--bad:#a61b1b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1140px;margin:0 auto;padding:30px 18px 60px}
+  h1{margin:0 0 8px;font-size:30px}
+  .subtitle{color:var(--muted);margin-bottom:22px;line-height:1.45}
+  .notice{background:var(--soft);border:1px solid #cbdcff;padding:13px 15px;border-radius:10px;margin-bottom:20px;line-height:1.5;font-size:14px}
+  .grid{display:grid;grid-template-columns:1.55fr .82fr;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-bottom:18px}
+  .card h2{font-size:19px;margin:0 0 6px}
+  .small{font-size:13px;color:var(--muted);line-height:1.4}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.03em}
+  td.name{font-weight:550}
+  .tag{display:inline-block;font-size:11px;padding:3px 7px;border-radius:999px;margin-left:6px;font-weight:650;white-space:nowrap}
+  .required{background:#edf7f1;color:#23623c}
+  .optional{background:#fff5dc;color:#7a5200}
+  .choice{background:#f0edff;color:#5940a8}
+  .norep{background:#fde9e9;color:#8a1a1a}
+  input[type=number]{width:84px;padding:7px 9px;border:1px solid #bfc6cf;border-radius:8px;font-size:14px}
+  input.invalid{border-color:var(--bad);background:#fff4f4}
+  .metric{padding:9px 0;border-bottom:1px solid var(--line)}
+  .metric:last-child{border-bottom:0}
+  .metric .label{font-size:12px;color:var(--muted)}
+  .metric .value{font-size:20px;font-weight:720;margin-top:2px}
+  .metric .value.big{font-size:26px}
+  #letter{font-size:44px!important}
+  select{width:100%;padding:10px;border-radius:8px;border:1px solid #bfc6cf;background:white;font-size:14px}
+  .projection{margin-top:13px;padding:13px;border-radius:10px;background:#fafbfc;border:1px solid var(--line);line-height:1.5;font-size:14px}
+  .good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+  .audit{font-size:13px;line-height:1.6;margin-top:8px}
+  button{border:0;background:var(--accent);color:white;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;font-size:14px}
+  button.secondary{background:#e9edf2;color:#24303c}
+  .buttons{display:flex;gap:8px;margin-top:4px}
+  .footer{font-size:12px;color:var(--muted);margin-top:24px;line-height:1.5}
+  .wt{color:var(--muted);font-size:13px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}input[type=number]{width:72px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>C188 Grade Planner</h1>
+  <div class="subtitle">Enter your scores to understand your current course standing and explore what you need to reach a target grade.</div>
+
+  <div class="notice">
+    <strong>Blanks:</strong> a blank <em>required</em> item contributes 0 to your current grade. Blank <em>optional</em> make-up labs do not lower your grade.
+    &nbsp;|&nbsp; <strong>Labs 6 &amp; 7:</strong> one is required; if you submit both, the higher percentage counts as required and the lower as a make-up.
+    &nbsp;|&nbsp; <strong>Lecture Quizzes:</strong> all three are graded; the one with the lowest percentage is automatically dropped, and the top two count toward your grade.
+    &nbsp;|&nbsp; <strong>Lab 8</strong> cannot be replaced by any make-up.
+    &nbsp;|&nbsp; <strong>Attendance &amp; Mid-term</strong> — enter as a percentage (0–100).
+  </div>
+
+  <div class="grid">
+    <div>
+
+      <!-- LABS -->
+      <div class="card">
+        <h2>Labs <span class="wt">60% of course grade</span></h2>
+        <div class="small">Lab 8 is worth 10 pts and cannot be replaced by a make-up. Labs 1 and 11 are optional make-ups that can replace any single required lab (by percentage).</div>
+        <table>
+          <thead><tr><th>Item</th><th>Status</th><th>Score</th><th>Max</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Lab 1</td><td><span class="tag optional">Optional make-up</span></td><td><input data-key="lab1" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 2</td><td><span class="tag required">Required</span></td><td><input data-key="lab2a" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 3</td><td><span class="tag required">Required</span></td><td><input data-key="lab3" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 4</td><td><span class="tag required">Required</span></td><td><input data-key="lab4a" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 5</td><td><span class="tag required">Required</span></td><td><input data-key="lab5" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 6</td><td><span class="tag choice">One of 6/7 required</span></td><td><input data-key="lab6" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 7</td><td><span class="tag choice">One of 6/7 required</span></td><td><input data-key="lab7" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 8</td><td><span class="tag norep">Required · cannot replace</span></td><td><input data-key="lab8" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 9</td><td><span class="tag required">Required</span></td><td><input data-key="lab9" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 10</td><td><span class="tag required">Required</span></td><td><input data-key="lab10" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+            <tr><td class="name">Lab 11</td><td><span class="tag optional">Optional make-up</span></td><td><input data-key="lab11" type="number" min="0" max="10" step="0.01"></td><td>/ 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUIZZES -->
+      <div class="card">
+        <h2>Lecture Quizzes <span class="wt">5% of course grade · lowest dropped</span></h2>
+        <div class="small">All three quizzes are graded; the one with the lowest percentage score is automatically excluded, and the top two determine your quiz grade.</div>
+        <table>
+          <thead><tr><th>Item</th><th>Status</th><th>Score</th><th>Max</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Lecture Quiz 1</td><td><span class="tag required">Required</span></td><td><input data-key="q1" type="number" min="0" max="12" step="0.01"></td><td>/ 12</td></tr>
+            <tr><td class="name">Lecture Quiz 2</td><td><span class="tag required">Required</span></td><td><input data-key="q2" type="number" min="0" max="16" step="0.01"></td><td>/ 16</td></tr>
+            <tr><td class="name">Lecture Quiz 3</td><td><span class="tag required">Required</span></td><td><input data-key="q3" type="number" min="0" max="16" step="0.01"></td><td>/ 16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ATTENDANCE + MIDTERM -->
+      <div class="card">
+        <h2>Attendance &amp; Mid-term <span class="wt">10% of course grade</span></h2>
+        <div class="small">Enter each as a percentage (0–100). Attendance is recorded by your GSI; the mid-term is an online exam.</div>
+        <table>
+          <thead><tr><th>Item</th><th>Weight</th><th>Your %</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="name">Lab Attendance</td><td>3%</td><td><input data-key="labAttend" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
+            <tr><td class="name">Lecture Attendance</td><td>2%</td><td><input data-key="lectAttend" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
+            <tr><td class="name">Mid-term</td><td>5%</td><td><input data-key="midterm" type="number" min="0" max="100" step="0.1"></td><td>/ 100</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PROJECT -->
+      <div class="card">
+        <h2>Final Applied Project <span class="wt">25% of course grade</span></h2>
+        <div class="small">Group ArcGIS Online Story Map project; graded out of 20 points.</div>
+        <table>
+          <thead><tr><th>Item</th><th>Status</th><th>Score</th><th>Max</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Final Project</td><td><span class="tag required">Required</span></td><td><input data-key="project" type="number" min="0" max="20" step="0.01"></td><td>/ 20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- end left col -->
+
+    <div>
+
+      <!-- STANDING -->
+      <div class="card">
+        <h2>Your standing</h2>
+        <div class="metric"><div class="label">Current Course Grade</div><div class="value big" id="grade">0.00%</div></div>
+        <div class="metric"><div class="label">Letter Grade</div><div class="value" id="letter">F</div></div>
+        <div class="metric"><div class="label">Labs (of 60)</div><div class="value" id="labContrib">0.00</div></div>
+        <div class="metric"><div class="label">Quizzes — top 2 (of 5)</div><div class="value" id="quizContrib">0.00</div></div>
+        <div class="metric"><div class="label">Lab Attendance (of 3)</div><div class="value" id="laContrib">0.00</div></div>
+        <div class="metric"><div class="label">Lecture Attendance (of 2)</div><div class="value" id="leContrib">0.00</div></div>
+        <div class="metric"><div class="label">Mid-term (of 5)</div><div class="value" id="mtContrib">0.00</div></div>
+        <div class="metric"><div class="label">Final Project (of 25)</div><div class="value" id="projContrib">0.00</div></div>
+      </div>
+
+      <!-- TARGET -->
+      <div class="card">
+        <h2>Target letter grade</h2>
+        <div class="small">Choose a target. The planner estimates the average percentage you need across all remaining blank required work.</div>
+        <div style="margin-top:10px"><select id="target">
+          <option value="93">A  (93%)</option>
+          <option value="90">A- (90%)</option>
+          <option value="87">B+ (87%)</option>
+          <option value="83">B  (83%)</option>
+          <option value="80">B- (80%)</option>
+          <option value="77">C+ (77%)</option>
+          <option value="73">C  (73%)</option>
+          <option value="70">C- (70%)</option>
+          <option value="60">D  (60%)</option>
+        </select></div>
+        <div class="projection" id="projection"></div>
+      </div>
+
+      <!-- MAKE-UP -->
+      <div class="card">
+        <h2>Make-up replacements</h2>
+        <div class="small">Make-up labs replace a required lab only when they score <em>higher</em> (by percentage). Lab 8 is never replaced.</div>
+        <div class="audit" id="audit">No make-up replacement applied.</div>
+      </div>
+
+      <!-- LEGEND -->
+      <div class="card">
+        <h2>What counts as optional?</h2>
+        <div class="small">
+          <strong>Lab 1</strong> and <strong>Lab 11</strong> are optional make-ups. Each can replace the single lowest-scoring required lab (by %) if the make-up percentage is higher.<br><br>
+          <strong>Labs 6 &amp; 7</strong> — one is required, the other becomes an optional make-up. If you submit both, the higher percentage is used as the required lab automatically.<br><br>
+          <strong>Required labs:</strong> 2, 3, 4, 5, one of 6/7, 8, 9, 10.<br><br>
+          <strong>Lab 8</strong> always counts in full and is never replaced by any make-up.<br><br>
+          <strong>Lecture Quizzes:</strong> all three are graded; lowest percentage is dropped automatically.
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="secondary" id="reset">Clear all</button>
+      </div>
+
+    </div><!-- end right col -->
+  </div>
+
+  <div class="footer">
+    This planner is for estimation only and does not replace your official gradebook. All calculations happen in your browser — nothing is sent anywhere.
+  </div>
+</div>
+
+<script>
+const MAX = {
+  lab1:10, lab2a:10, lab3:10, lab4a:10,
+  lab5:10, lab6:10, lab7:10, lab8:10, lab9:10, lab10:10, lab11:10,
+  q1:12, q2:16, q3:16,
+  labAttend:100, lectAttend:100, midterm:100,
+  project:20
+};
+
+const inputs = [...document.querySelectorAll('input[data-key]')];
+
+function val(k){
+  const el=document.querySelector(`input[data-key="${k}"]`);
+  if(!el||el.value==='')return null;
+  const n=Number(el.value);
+  return isFinite(n)?n:null;
+}
+function pct(score,max){return max>0?score/max*100:0;}
+function letter(g){
+  if(g>=93)return'A';if(g>=90)return'A-';if(g>=87)return'B+';
+  if(g>=83)return'B';if(g>=80)return'B-';if(g>=77)return'C+';
+  if(g>=73)return'C';if(g>=70)return'C-';if(g>=60)return'D';return'F';
+}
+
+function validate(){
+  inputs.forEach(el=>{
+    const k=el.dataset.key,n=el.value===''?null:Number(el.value);
+    el.classList.toggle('invalid',n!==null&&(n<0||n>MAX[k]));
+  });
+}
+
+// Quiz: drop lowest percentage, return avg of top 2
+function quizAvgCalc(useFP){
+  const defs=[{k:'q1',max:12},{k:'q2',max:16},{k:'q3',max:16}];
+  const data=defs.map(q=>{
+    const v=val(q.k);
+    const sc=v===null?(useFP?q.max:0):v;
+    return{max:q.max,sc,p:sc/q.max};
+  });
+  data.sort((a,b)=>a.p-b.p);// ascending; first = lowest
+  const top2=data.slice(1);
+  const earn=top2.reduce((s,q)=>s+q.sc,0);
+  const mx=top2.reduce((s,q)=>s+q.max,0);
+  return mx>0?earn/mx*100:0;
+}
+
+function calculate(useFP=false){
+  const s=k=>{const x=val(k);return x===null?(useFP?MAX[k]:0):x;};
+
+  // Build required lab list
+  let labs=[
+    {name:'Lab 2', p:pct(s('lab2a'),10), pts:10, rep:true},
+    {name:'Lab 3', p:pct(s('lab3'),10), pts:10, rep:true},
+    {name:'Lab 4', p:pct(s('lab4a'),10), pts:10, rep:true},
+    {name:'Lab 5',      p:pct(s('lab5'),10),              pts:10, rep:true},
+  ];
+
+  const l6=val('lab6'), l7=val('lab7');
+  let extra=null;
+  if(l6!==null&&l7!==null){
+    const p6=pct(l6,10),p7=pct(l7,10);
+    if(p6>=p7){labs.push({name:'Lab 6',p:p6,pts:10,rep:true});extra={name:'Lab 7 (extra)',p:p7};}
+    else       {labs.push({name:'Lab 7',p:p7,pts:10,rep:true});extra={name:'Lab 6 (extra)',p:p6};}
+  }else if(l6!==null){labs.push({name:'Lab 6',p:pct(l6,10),pts:10,rep:true});}
+  else if(l7!==null) {labs.push({name:'Lab 7',p:pct(l7,10),pts:10,rep:true});}
+  else               {labs.push({name:'Lab 6/7',p:useFP?100:0,pts:10,rep:true});}
+
+  labs.push(
+    {name:'Lab 8',  p:pct(s('lab8'),10),  pts:10, rep:false},
+    {name:'Lab 9',  p:pct(s('lab9'),10),  pts:10, rep:true},
+    {name:'Lab 10', p:pct(s('lab10'),10), pts:10, rep:true},
+  );
+
+  // Collect make-ups
+  let makeups=[];
+  if(val('lab1')!==null) makeups.push({name:'Lab 1',p:pct(val('lab1'),10)});
+  if(val('lab11')!==null)makeups.push({name:'Lab 11',p:pct(val('lab11'),10)});
+  if(extra)makeups.push(extra);
+  makeups.sort((a,b)=>b.p-a.p);// best make-up first
+
+  let audit=[];
+  for(const m of makeups){
+    const candidates=labs
+      .map((x,i)=>({x,i}))
+      .filter(o=>o.x.rep&&m.p>o.x.p)
+      .sort((a,b)=>a.x.p-b.x.p);
+    if(candidates.length){
+      const c=candidates[0];
+      audit.push(`${m.name} (${m.p.toFixed(1)}%) replaces ${c.x.name} (${c.x.p.toFixed(1)}%)`);
+      labs[c.i]={...labs[c.i],p:m.p};
+    }
+  }
+
+  const labPts=labs.reduce((a,x)=>a+x.pts,0);
+  const labEarn=labs.reduce((a,x)=>a+x.p/100*x.pts,0);
+  const labAvg=pct(labEarn,labPts);
+
+  const quizAvg=quizAvgCalc(useFP);
+  const laAvg  =useFP?(val('labAttend')??100):(val('labAttend')??0);
+  const leAvg  =useFP?(val('lectAttend')??100):(val('lectAttend')??0);
+  const mtAvg  =useFP?(val('midterm')??100):(val('midterm')??0);
+  const projAvg=pct(s('project'),20);
+
+  const total=labAvg*0.60+quizAvg*0.05+laAvg*0.03+leAvg*0.02+mtAvg*0.05+projAvg*0.25;
+  return{total,labAvg,quizAvg,laAvg,leAvg,mtAvg,projAvg,audit};
+}
+
+// Projection: set all blanks to percent, recalc, restore
+function projAtPct(pctVal){
+  const saved={};inputs.forEach(el=>saved[el.dataset.key]=el.value);
+  const setBlank=(k,max)=>{
+    const el=document.querySelector(`input[data-key="${k}"]`);
+    if(el&&el.value==='')el.value=(max*pctVal/100).toFixed(6);
+  };
+  ['lab2a','lab3','lab4a','lab5','lab8','lab9','lab10'].forEach(k=>setBlank(k,MAX[k]));
+  if(val('lab6')===null&&val('lab7')===null)setBlank('lab6',10);
+  ['q1','q2','q3','labAttend','lectAttend','midterm','project'].forEach(k=>setBlank(k,MAX[k]));
+  const r=calculate(false).total;
+  inputs.forEach(el=>el.value=saved[el.dataset.key]);
+  return r;
+}
+
+function hasBlankRequired(){
+  const reqKeys=['lab2a','lab3','lab4a','lab5','lab8','lab9','lab10','q1','q2','q3','labAttend','lectAttend','midterm','project'];
+  if(reqKeys.some(k=>val(k)===null))return true;
+  if(val('lab6')===null&&val('lab7')===null)return true;
+  return false;
+}
+
+function updateProjection(current){
+  const target=Number(document.getElementById('target').value);
+  const box=document.getElementById('projection');
+  if(current>=target){
+    box.innerHTML=`<span class="good"><strong>You are at or above this target.</strong></span> Current grade: ${current.toFixed(2)}%.`;return;
+  }
+  if(!hasBlankRequired()){
+    box.innerHTML=`<span class="bad"><strong>No required items are blank.</strong></span> With these scores, the target of ${target}% is not reachable.`;return;
+  }
+  const maxPossible=projAtPct(100);
+  if(maxPossible+1e-9<target){
+    box.innerHTML=`<span class="bad"><strong>Not mathematically reachable.</strong></span> Even with 100% on all remaining required work, the maximum would be ${maxPossible.toFixed(2)}%.`;return;
+  }
+  let lo=0,hi=100;
+  for(let i=0;i<52;i++){const mid=(lo+hi)/2;projAtPct(mid)>=target?hi=mid:lo=mid;}
+  box.innerHTML=`To reach <strong>${target}%</strong>, you need approximately a <strong>${hi.toFixed(1)}%</strong> average across all remaining required items.<br><span class="small" style="margin-top:4px;display:block">Assumes the same percentage on each blank item. Make-up labs may improve the result.</span>`;
+}
+
+function update(){
+  validate();
+  const r=calculate(false);
+  document.getElementById('grade').textContent=r.total.toFixed(2)+'%';
+  document.getElementById('letter').textContent=letter(r.total);
+  document.getElementById('labContrib').textContent=(r.labAvg*0.60).toFixed(2);
+  document.getElementById('quizContrib').textContent=(r.quizAvg*0.05).toFixed(2);
+  document.getElementById('laContrib').textContent=(r.laAvg*0.03).toFixed(2);
+  document.getElementById('leContrib').textContent=(r.leAvg*0.02).toFixed(2);
+  document.getElementById('mtContrib').textContent=(r.mtAvg*0.05).toFixed(2);
+  document.getElementById('projContrib').textContent=(r.projAvg*0.25).toFixed(2);
+  document.getElementById('audit').innerHTML=r.audit.length
+    ?r.audit.map(x=>'&bull; '+x).join('<br>')
+    :'No make-up replacement applied.';
+  updateProjection(r.total);
+}
+
+inputs.forEach(el=>el.addEventListener('input',update));
+document.getElementById('target').addEventListener('change',update);
+document.getElementById('reset').addEventListener('click',()=>{inputs.forEach(x=>x.value='');update();});
+update();
+</script>
+</body>
+</html>
