@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C188 Batch Grade Processor</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#68707a;--line:#dfe3e8;--accent:#0b57d0;--soft:#eef4ff;--good:#1f7a45;--warn:#8a5a00;--bad:#a61b1b;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:30px 18px 60px}
+h1{margin:0 0 4px;font-size:28px}
+.sub{color:var(--muted);margin-bottom:22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-bottom:18px}
+.card h2{font-size:18px;margin:0 0 8px}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* Step tabs */
+.tabs{display:flex;margin-bottom:22px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.tab{flex:1;padding:11px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);border-right:1px solid var(--line)}
+.tab:last-child{border-right:0}
+.tab.active{background:var(--soft);color:var(--accent)}
+.tab.done{color:var(--good)}
+
+/* Drop zone */
+.dz{border:2px dashed #c0ccd9;border-radius:12px;padding:40px;text-align:center;cursor:pointer;transition:.2s;margin:14px 0}
+.dz:hover,.dz.over{border-color:var(--accent);background:var(--soft)}
+.dz p{margin:0 0 10px;color:var(--muted);font-size:15px}
+
+/* Buttons */
+button{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;font-weight:650;cursor:pointer;font-size:14px}
+button.sec{background:#e9edf2;color:#24303c}
+.brow{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+
+/* Mapping table */
+.mt{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.mt th{text-align:left;padding:8px 10px;background:#f8f9fb;border-bottom:2px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mt td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mt tr:last-child td{border-bottom:0}
+.cn{font-weight:600}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;font-weight:650;white-space:nowrap;display:inline-block}
+.req{background:#edf7f1;color:#23623c}
+.opt{background:#fff5dc;color:#7a5200}
+.eit{background:#f0edff;color:#5940a8}
+select.cm{padding:6px 8px;border-radius:7px;border:1px solid #bfc6cf;font-size:13px;background:#fff;width:100%;max-width:260px}
+.pv{color:var(--muted);font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Stats */
+.srow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.stat{background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:100px}
+.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-size:22px;font-weight:720;margin-top:2px}
+
+/* Results table */
+.tw{overflow-x:auto;margin-top:12px}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th{text-align:left;padding:8px 10px;background:#f8f9fb;border-bottom:2px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;cursor:pointer;user-select:none}
+.rt th:hover{background:#eef4ff}
+.rt th.asc::after{content:' ▲'}
+.rt th.desc::after{content:' ▼'}
+.rt td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rt tr:hover td{background:#fafbfc}
+.gA{color:#1f7a45;font-weight:700}
+.gB{color:#0b57d0;font-weight:700}
+.gC{color:#8a5a00;font-weight:700}
+.gD{color:#a61b1b;font-weight:700}
+
+.notice{background:var(--soft);border:1px solid #cbdcff;padding:11px 14px;border-radius:9px;margin-bottom:14px;line-height:1.5;font-size:13px}
+.hidden{display:none}
+@media(max-width:680px){.tabs{display:none}.mt td,.mt th{padding:6px 5px}select.cm{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>C188 Batch Grade Processor</h1>
+<div class="sub">Upload a gradebook CSV · map columns · download final grades for all students</div>
+
+<div class="tabs">
+  <div class="tab active" id="tab1">1 · Upload</div>
+  <div class="tab" id="tab2">2 · Map columns</div>
+  <div class="tab" id="tab3">3 · Results</div>
+</div>
+
+<!-- STEP 1 -->
+<div id="step1">
+  <div class="card">
+    <h2>Upload gradebook CSV</h2>
+    <div class="small">Accepts Canvas/bCourses exports or any CSV where each row is one student. Column names are detected automatically.</div>
+    <div class="dz" id="dz">
+      <p>Drag &amp; drop your CSV here</p>
+      <button type="button" onclick="document.getElementById('fi').click()">Choose file</button>
+      <input type="file" id="fi" accept=".csv,.txt" style="display:none">
+    </div>
+    <div id="upMsg" class="small"></div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+  <div class="card">
+    <h2>Map columns to grade components</h2>
+    <div class="small" id="parseInfo"></div>
+    <div class="notice">Columns were auto-detected where possible. Adjust any that look wrong. Unmapped required items count as 0.</div>
+    <table class="mt">
+      <thead><tr><th>Component</th><th>Status</th><th>Max</th><th>CSV column</th><th>Sample</th></tr></thead>
+      <tbody id="mbody"></tbody>
+    </table>
+    <div class="brow">
+      <button class="sec" onclick="goTo(1)">← Back</button>
+      <button onclick="processGrades()">Calculate grades →</button>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+  <div class="card">
+    <h2>Results</h2>
+    <div class="srow" id="srow"></div>
+    <div class="brow">
+      <button onclick="dlCSV()">⬇ Download CSV</button>
+      <button class="sec" onclick="goTo(2)">← Back</button>
+      <span class="small" id="dlNote"></span>
+    </div>
+    <div class="tw"><table class="rt"><thead id="rhead"></thead><tbody id="rbody"></tbody></table></div>
+  </div>
+</div>
+</div>
+
+<script>
+// ── Grade component definitions ──────────────────────────────────────────
+const COMPS = [
+  {key:'lab1',       label:'Lab 1',              max:10,  st:'opt', hint:'Optional make-up'},
+  {key:'lab2',       label:'Lab 2',              max:10,  st:'req', hint:'Required'},
+  {key:'lab3',       label:'Lab 3',              max:10,  st:'req', hint:'Required'},
+  {key:'lab4',       label:'Lab 4',              max:10,  st:'req', hint:'Required'},
+  {key:'lab5',       label:'Lab 5',              max:10,  st:'req', hint:'Required'},
+  {key:'lab6',       label:'Lab 6',              max:10,  st:'eit', hint:'One of 6/7 required'},
+  {key:'lab7',       label:'Lab 7',              max:10,  st:'eit', hint:'One of 6/7 required'},
+  {key:'lab8',       label:'Lab 8',              max:10,  st:'req', hint:'Required'},
+  {key:'lab9',       label:'Lab 9',              max:10,  st:'req', hint:'Required'},
+  {key:'lab10',      label:'Lab 10',             max:10,  st:'req', hint:'Required'},
+  {key:'lab11',      label:'Lab 11',             max:10,  st:'opt', hint:'Optional make-up'},
+  {key:'q1',         label:'Quiz 1',             max:12,  st:'req', hint:'Lowest % dropped'},
+  {key:'q2',         label:'Quiz 2',             max:16,  st:'req', hint:'Lowest % dropped'},
+  {key:'q3',         label:'Quiz 3',             max:16,  st:'req', hint:'Lowest % dropped'},
+  {key:'labAttend',  label:'Lab Attendance',     max:10,  st:'req', hint:'Raw score 0–10'},
+  {key:'lectAttend', label:'Lecture Attendance', max:100, st:'req', hint:'Percentage 0–100'},
+  {key:'midterm',    label:'Mid-term',           max:65,  st:'req', hint:'Raw score 0–65'},
+  {key:'project',    label:'Final Project',      max:25,  st:'req', hint:'Raw score 0–25'},
+];
+
+const AUTO = {
+  lab1:[/\blab\s*1\b/i],lab2:[/\blab\s*2\b/i],lab3:[/\blab\s*3\b/i],
+  lab4:[/\blab\s*4\b/i],lab5:[/\blab\s*5\b/i],lab6:[/\blab\s*6\b/i],
+  lab7:[/\blab\s*7\b/i],lab8:[/\blab\s*8\b/i],lab9:[/\blab\s*9\b/i],
+  lab10:[/\blab\s*10\b/i],lab11:[/\blab\s*11\b/i],
+  q1:[/quiz\s*1\b/i,/\bq1\b/i,/lecture\s*quiz\s*1/i],
+  q2:[/quiz\s*2\b/i,/\bq2\b/i,/lecture\s*quiz\s*2/i],
+  q3:[/quiz\s*3\b/i,/\bq3\b/i,/lecture\s*quiz\s*3/i],
+  labAttend:[/lab\s*attend/i],
+  lectAttend:[/lect(ure)?\s*attend/i],
+  midterm:[/mid.?term/i],
+  project:[/final\s*project/i,/\bproject\b/i],
+};
+
+const ID_PATS=[/^student$/i,/^name$/i,/^student\s*name$/i,/^id$/i,/^student\s*id$/i,
+  /^sis\s*user\s*id$/i,/^sis_user_id$/i,/^sis\s*login\s*id$/i,/^sis_login_id$/i,
+  /^login\s*id$/i,/^section$/i,/^email$/i];
+
+// ── State ────────────────────────────────────────────────────────────────
+let headers=[], rows=[], maps={}, idCols=[], results=[], sortCol='total', sortDir=-1;
+
+// ── CSV parser ───────────────────────────────────────────────────────────
+function parseCSV(txt){
+  const out=[];let row=[],f='',inQ=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i],n=txt[i+1];
+    if(inQ){
+      if(c==='"'&&n==='"'){f+='"';i++;}
+      else if(c==='"')inQ=false;
+      else f+=c;
+    }else{
+      if(c==='"')inQ=true;
+      else if(c===','){row.push(f.trim());f='';}
+      else if(c==='\n'||(c==='\r'&&n==='\n')||c==='\r'){
+        if(c==='\r'&&n==='\n')i++;
+        row.push(f.trim());f='';
+        if(row.some(x=>x!==''))out.push(row);
+        row=[];
+      }else f+=c;
+    }
+  }
+  if(f||row.length){row.push(f.trim());if(row.some(x=>x!==''))out.push(row);}
+  return out;
+}
+
+// ── Auto-detect ──────────────────────────────────────────────────────────
+function autoDetect(hdrs){
+  const m={};
+  COMPS.forEach(c=>{
+    m[c.key]=-1;
+    (AUTO[c.key]||[]).some(pat=>{
+      const i=hdrs.findIndex(h=>pat.test(h));
+      if(i>=0){m[c.key]=i;return true;}
+    });
+  });
+  return m;
+}
+
+// ── Grade logic ──────────────────────────────────────────────────────────
+const p=(sc,mx)=>mx>0?sc/mx*100:0;
+function letter(g){
+  if(g>=93)return'A';if(g>=90)return'A-';if(g>=87)return'B+';
+  if(g>=83)return'B';if(g>=80)return'B-';if(g>=77)return'C+';
+  if(g>=73)return'C';if(g>=70)return'C-';if(g>=60)return'D';return'F';
+}
+function gc(l){return l[0]==='A'?'gA':l[0]==='B'?'gB':l[0]==='C'?'gC':'gD';}
+
+function gv(row,key){
+  const idx=maps[key];if(idx<0||idx==null)return null;
+  const raw=row[idx];if(raw===''||raw==null)return null;
+  const n=Number(raw);return isFinite(n)?n:null;
+}
+
+function calcRow(row){
+  const g=k=>gv(row,k);
+  let labs=[
+    {name:'Lab 2', p:p(g('lab2')??0,10),  pts:10,rep:true},
+    {name:'Lab 3', p:p(g('lab3')??0,10),  pts:10,rep:true},
+    {name:'Lab 4', p:p(g('lab4')??0,10),  pts:10,rep:true},
+    {name:'Lab 5', p:p(g('lab5')??0,10),  pts:10,rep:true},
+  ];
+  const l6=g('lab6'),l7=g('lab7');let extra=null;
+  if(l6!==null&&l7!==null){
+    const p6=p(l6,10),p7=p(l7,10);
+    if(p6>=p7){labs.push({name:'Lab 6',p:p6,pts:10,rep:true});extra={name:'Lab 7',p:p7};}
+    else{labs.push({name:'Lab 7',p:p7,pts:10,rep:true});extra={name:'Lab 6',p:p6};}
+  }else if(l6!==null)labs.push({name:'Lab 6',p:p(l6,10),pts:10,rep:true});
+  else if(l7!==null)labs.push({name:'Lab 7',p:p(l7,10),pts:10,rep:true});
+  else labs.push({name:'Lab 6/7',p:0,pts:10,rep:true});
+  labs.push(
+    {name:'Lab 8', p:p(g('lab8')??0,10), pts:10,rep:true},
+    {name:'Lab 9', p:p(g('lab9')??0,10), pts:10,rep:true},
+    {name:'Lab 10',p:p(g('lab10')??0,10),pts:10,rep:true},
+  );
+  let mu=[];
+  if(g('lab1')!==null)mu.push({name:'Lab 1',p:p(g('lab1'),10)});
+  if(g('lab11')!==null)mu.push({name:'Lab 11',p:p(g('lab11'),10)});
+  if(extra)mu.push(extra);
+  mu.sort((a,b)=>b.p-a.p);
+  let swaps=[];
+  for(const m of mu){
+    const cands=labs.map((x,i)=>({x,i})).filter(o=>o.x.rep&&m.p>o.x.p).sort((a,b)=>a.x.p-b.x.p);
+    if(cands.length){const c=cands[0];swaps.push(`${m.name}→${c.x.name}`);labs[c.i]={...labs[c.i],p:m.p};}
+  }
+  const labEarn=labs.reduce((a,x)=>a+x.p/100*x.pts,0);
+  const labAvg=p(labEarn,labs.reduce((a,x)=>a+x.pts,0));
+  const qd=[{sc:g('q1')??0,max:12},{sc:g('q2')??0,max:16},{sc:g('q3')??0,max:16}]
+    .map(q=>({...q,p:q.sc/q.max})).sort((a,b)=>a.p-b.p);
+  const t2=qd.slice(1);
+  const qAvg=p(t2.reduce((s,q)=>s+q.sc,0),t2.reduce((s,q)=>s+q.max,0));
+  const laAvg=p(g('labAttend')??0,10);
+  const leAvg=g('lectAttend')??0;
+  const mtAvg=p(g('midterm')??0,65);
+  const prAvg=p(g('project')??0,25);
+  const total=labAvg*0.60+qAvg*0.05+laAvg*0.03+leAvg*0.02+mtAvg*0.05+prAvg*0.25;
+  return{total,labAvg,qAvg,laAvg,leAvg,mtAvg,prAvg,letter:letter(total),swaps};
+}
+
+// ── UI helpers ───────────────────────────────────────────────────────────
+function goTo(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i).classList.toggle('hidden',i!==n);
+    const t=document.getElementById('tab'+i);
+    t.classList.toggle('active',i===n);t.classList.toggle('done',i<n);
+  });
+}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── Step 1: Upload ───────────────────────────────────────────────────────
+const dz=document.getElementById('dz'),fi=document.getElementById('fi');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');loadFile(e.dataTransfer.files[0]);});
+fi.addEventListener('change',e=>loadFile(e.target.files[0]));
+dz.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')fi.click();});
+
+function loadFile(file){
+  if(!file)return;
+  document.getElementById('upMsg').textContent='Reading '+file.name+'…';
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const all=parseCSV(e.target.result);
+      if(all.length<2){document.getElementById('upMsg').textContent='File has fewer than 2 rows.';return;}
+      headers=all[0];
+      rows=all.slice(1).filter(r=>
+        r.some(x=>x!=='')&&
+        !/test\s*student/i.test(r[0]||'')&&
+        !/points\s*possible/i.test(r[0]||'')
+      );
+      maps=autoDetect(headers);
+      idCols=headers.reduce((a,h,i)=>{if(ID_PATS.some(p=>p.test(h)))a.push(i);return a;},[]);
+      buildMapUI();goTo(2);
+    }catch(err){document.getElementById('upMsg').textContent='Parse error: '+err.message;}
+  };
+  r.readAsText(file);
+}
+
+// ── Step 2: Mapping UI ───────────────────────────────────────────────────
+function buildMapUI(){
+  document.getElementById('parseInfo').textContent=
+    `Detected ${headers.length} columns and ${rows.length} student rows.`;
+  const opts=['<option value="-1">(not in CSV)</option>',
+    ...headers.map((h,i)=>`<option value="${i}">${esc(h)}</option>`)].join('');
+  const tbody=document.getElementById('mbody');tbody.innerHTML='';
+  COMPS.forEach(comp=>{
+    const tr=document.createElement('tr');
+    const idx=maps[comp.key];
+    const samp=idx>=0?rows.slice(0,3).map(r=>r[idx]||'—').join(', '):'—';
+    const stMap={req:'req Required',opt:'opt Optional',eit:'eit One of 6/7'};
+    const[sc,sl]=stMap[comp.st].split(' ');
+    tr.innerHTML=`
+      <td class="cn">${esc(comp.label)}<div class="small">${esc(comp.hint)}</div></td>
+      <td><span class="tag ${sc}">${sl}</span></td>
+      <td>${comp.max}</td>
+      <td><select class="cm" data-key="${comp.key}" onchange="onMap(this)">${opts}</select></td>
+      <td class="pv" id="pv-${comp.key}">${esc(samp)}</td>`;
+    tbody.appendChild(tr);
+    tr.querySelector('select').value=idx>=0?String(idx):'-1';
+  });
+}
+
+function onMap(sel){
+  const key=sel.dataset.key,idx=Number(sel.value);
+  maps[key]=idx;
+  document.getElementById('pv-'+key).textContent=
+    idx>=0?rows.slice(0,3).map(r=>r[idx]||'—').join(', '):'—';
+}
+
+// ── Step 3: Process & display ────────────────────────────────────────────
+function processGrades(){
+  document.querySelectorAll('select.cm').forEach(s=>{maps[s.dataset.key]=Number(s.value);});
+  results=rows.map(row=>({row,...calcRow(row)}));
+  buildResultsUI();goTo(3);
+}
+
+function buildResultsUI(){
+  // Stats
+  const dist={};
+  ['A','A-','B+','B','B-','C+','C','C-','D','F'].forEach(l=>dist[l]=0);
+  results.forEach(r=>dist[r.letter]=(dist[r.letter]||0)+1);
+  const avg=results.reduce((s,r)=>s+r.total,0)/results.length;
+  document.getElementById('srow').innerHTML=`
+    <div class="stat"><div class="l">Students</div><div class="v">${results.length}</div></div>
+    <div class="stat"><div class="l">Class avg</div><div class="v">${avg.toFixed(1)}%</div></div>
+    <div class="stat"><div class="l">Passing (≥60%)</div><div class="v">${results.filter(r=>r.total>=60).length}</div></div>
+    <div class="stat"><div class="l">A / A-</div><div class="v gA">${(dist['A']||0)+(dist['A-']||0)}</div></div>
+    <div class="stat"><div class="l">B range</div><div class="v gB">${(dist['B+']||0)+(dist['B']||0)+(dist['B-']||0)}</div></div>
+    <div class="stat"><div class="l">C range</div><div class="v gC">${(dist['C+']||0)+(dist['C']||0)+(dist['C-']||0)}</div></div>
+    <div class="stat"><div class="l">D / F</div><div class="v gD">${(dist['D']||0)+(dist['F']||0)}</div></div>`;
+  document.getElementById('dlNote').textContent=results.length+' students';
+
+  const shown=idCols.length?idCols:headers.length?[0]:[];
+  const numCols=[
+    {k:'total',l:'Course %'},{k:'labAvg',l:'Labs %'},{k:'qAvg',l:'Quizzes %'},
+    {k:'laAvg',l:'Lab Att %'},{k:'leAvg',l:'Lec Att %'},{k:'mtAvg',l:'Midterm %'},{k:'prAvg',l:'Project %'}
+  ];
+  document.getElementById('rhead').innerHTML='<tr>'+
+    shown.map((i,si)=>`<th onclick="srt(${si},'str')" id="th-id${si}">${esc(headers[i])}</th>`).join('')+
+    `<th onclick="srt('letter','str')" id="th-letter">Grade</th>`+
+    numCols.map(c=>`<th onclick="srt('${c.k}','num')" id="th-${c.k}">${c.l}</th>`).join('')+
+    `<th>Make-up swaps</th></tr>`;
+
+  sortCol='total';sortDir=-1;
+  renderBody(shown);
+  markSort();
+}
+
+function renderBody(shown){
+  const shown2=shown??( idCols.length?idCols:headers.length?[0]:[] );
+  document.getElementById('rbody').innerHTML=results.map(r=>`<tr>`+
+    shown2.map(i=>`<td>${esc(r.row[i]??'')}</td>`).join('')+
+    `<td class="${gc(r.letter)}">${r.letter}</td>`+
+    `<td><strong>${r.total.toFixed(2)}%</strong></td>`+
+    `<td>${r.labAvg.toFixed(1)}%</td><td>${r.qAvg.toFixed(1)}%</td>`+
+    `<td>${r.laAvg.toFixed(1)}%</td><td>${r.leAvg.toFixed(1)}%</td>`+
+    `<td>${r.mtAvg.toFixed(1)}%</td><td>${r.prAvg.toFixed(1)}%</td>`+
+    `<td class="small">${esc(r.swaps.join(', '))||'—'}</td></tr>`
+  ).join('');
+}
+
+function srt(col,type){
+  if(sortCol===col)sortDir=-sortDir;else{sortCol=col;sortDir=-1;}
+  results.sort((a,b)=>{
+    let av=typeof col==='number'?a.row[col]:a[col];
+    let bv=typeof col==='number'?b.row[col]:b[col];
+    if(type==='num'){av=Number(av)||0;bv=Number(bv)||0;}
+    else{av=String(av??'');bv=String(bv??'');}
+    return av<bv?-sortDir:av>bv?sortDir:0;
+  });
+  const shown=idCols.length?idCols:headers.length?[0]:[];
+  renderBody(shown);markSort();
+}
+
+function markSort(){
+  document.querySelectorAll('.rt th').forEach(th=>{th.classList.remove('asc','desc');});
+  const id='th-'+sortCol;
+  const el=document.getElementById(id);
+  if(el)el.classList.add(sortDir<0?'desc':'asc');
+}
+
+// ── Download CSV ─────────────────────────────────────────────────────────
+function dlCSV(){
+  const shown=idCols.length?idCols:headers.length?[0]:[];
+  const hdr=[
+    ...shown.map(i=>headers[i]),
+    'Course Grade %','Letter Grade',
+    'Labs %','Quizzes %','Lab Attendance %','Lecture Attendance %',
+    'Mid-term %','Final Project %','Make-up swaps'
+  ];
+  const dataRows=results.map(r=>[
+    ...shown.map(i=>r.row[i]??''),
+    r.total.toFixed(2),r.letter,
+    r.labAvg.toFixed(2),r.qAvg.toFixed(2),r.laAvg.toFixed(2),
+    r.leAvg.toFixed(2),r.mtAvg.toFixed(2),r.prAvg.toFixed(2),
+    r.swaps.join('; ')
+  ]);
+  const csv=[hdr,...dataRows].map(row=>
+    row.map(v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:`${v}`).join(',')
+  ).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='C188_grades.csv';a.click();
+}
+</script>
+</body>
+</html>
